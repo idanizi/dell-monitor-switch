@@ -4,6 +4,8 @@ Switch Dell monitor inputs from the keyboard on macOS — no OSD button mashing.
 
 Uses [m1ddc](https://github.com/waydabber/m1ddc) (DDC/CI over USB-C) and [skhd](https://github.com/koekeishiya/skhd) (global hotkey daemon).
 
+**[→ Landing page](https://idanizi.github.io/dell-monitor-switch/)**
+
 ## Tested on
 
 | Component | Details |
@@ -21,6 +23,8 @@ Should work on any Apple Silicon Mac running macOS 12+ and any Dell monitor that
 - Dell monitor with DDC/CI support connected via USB-C
 
 ## Quick Install
+
+> Installs scripts to `/usr/local/bin` — `sudo` password required.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/idanizi/dell-monitor-switch/master/install.sh | bash
@@ -44,10 +48,9 @@ Then grant Accessibility permission (prompted after install).
 brew install m1ddc
 brew tap koekeishiya/formulae && brew install skhd
 
-# 2. Copy scripts
-mkdir -p ~/.local/bin
-cp dell-*.sh ~/.local/bin/
-chmod +x ~/.local/bin/dell-*.sh
+# 2. Copy scripts (sudo required for /usr/local/bin)
+sudo cp dell-*.sh /usr/local/bin/
+sudo chmod +x /usr/local/bin/dell-*.sh
 
 # 3. Install skhd config
 cp skhdrc ~/.skhdrc
@@ -73,9 +76,9 @@ skhd --restart-service
 Or run scripts directly:
 
 ```bash
-~/.local/bin/dell-usbc.sh    # Switch to USB-C
-~/.local/bin/dell-hdmi1.sh   # Switch to HDMI-1
-~/.local/bin/dell-hdmi2.sh   # Switch to HDMI-2
+dell-usbc.sh    # Switch to USB-C
+dell-hdmi1.sh   # Switch to HDMI-1
+dell-hdmi2.sh   # Switch to HDMI-2
 ```
 
 ## Customization
@@ -126,9 +129,9 @@ m1ddc display list detailed
 Edit `~/.skhdrc`:
 
 ```
-cmd + shift - 1 : $HOME/.local/bin/dell-hdmi1.sh
-cmd + shift - 2 : $HOME/.local/bin/dell-hdmi2.sh
-cmd + shift - 3 : $HOME/.local/bin/dell-usbc.sh
+cmd + shift - 1 : /usr/local/bin/dell-hdmi1.sh
+cmd + shift - 2 : /usr/local/bin/dell-hdmi2.sh
+cmd + shift - 3 : /usr/local/bin/dell-usbc.sh
 ```
 
 Then reload: `skhd --reload`
@@ -164,4 +167,4 @@ m1ddc display 1 set input-alt 145   # HDMI-2 fallback
 
 ## License
 
-MIT
+[MIT](LICENSE)

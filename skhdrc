@@ -3,6 +3,6 @@
 # cmd+shift+2 = HDMI-2
 # cmd+shift+3 = USB-C (Mac)
 
-cmd + shift - 1 : $HOME/.local/bin/dell-hdmi1.sh
-cmd + shift - 2 : $HOME/.local/bin/dell-hdmi2.sh
-cmd + shift - 3 : $HOME/.local/bin/dell-usbc.sh
+cmd + shift - 1 : /usr/local/bin/dell-hdmi1.sh
+cmd + shift - 2 : /usr/local/bin/dell-hdmi2.sh
+cmd + shift - 3 : /usr/local/bin/dell-usbc.sh

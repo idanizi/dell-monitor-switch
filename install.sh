@@ -9,11 +9,11 @@ brew install m1ddc
 brew tap koekeishiya/formulae
 brew install skhd
 
-echo "==> Downloading scripts to ~/.local/bin/..."
-mkdir -p "$HOME/.local/bin"
+INSTALL_DIR="/usr/local/bin"
+echo "==> Downloading scripts to $INSTALL_DIR/ (requires sudo)..."
 for script in dell-usbc.sh dell-hdmi1.sh dell-hdmi2.sh; do
-    curl -fsSL "$RAW/$script" -o "$HOME/.local/bin/$script"
-    chmod +x "$HOME/.local/bin/$script"
+    curl -fsSL "$RAW/$script" | sudo tee "$INSTALL_DIR/$script" > /dev/null
+    sudo chmod +x "$INSTALL_DIR/$script"
 done
 
 echo "==> Installing skhd config..."
