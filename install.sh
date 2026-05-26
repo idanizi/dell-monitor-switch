@@ -1,24 +1,27 @@
 #!/bin/bash
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="idanizi/dell-monitor-switch"
+RAW="https://raw.githubusercontent.com/$REPO/master"
 
 echo "==> Installing dependencies..."
 brew install m1ddc
 brew tap koekeishiya/formulae
 brew install skhd
 
-echo "==> Copying scripts to ~/.local/bin/..."
+echo "==> Downloading scripts to ~/.local/bin/..."
 mkdir -p "$HOME/.local/bin"
-cp "$SCRIPT_DIR"/dell-*.sh "$HOME/.local/bin/"
-chmod +x "$HOME/.local/bin"/dell-*.sh
+for script in dell-usbc.sh dell-hdmi1.sh dell-hdmi2.sh; do
+    curl -fsSL "$RAW/$script" -o "$HOME/.local/bin/$script"
+    chmod +x "$HOME/.local/bin/$script"
+done
 
 echo "==> Installing skhd config..."
 if [ -f "$HOME/.skhdrc" ]; then
     echo "    WARNING: ~/.skhdrc already exists. Backing up to ~/.skhdrc.bak"
     cp "$HOME/.skhdrc" "$HOME/.skhdrc.bak"
 fi
-cp "$SCRIPT_DIR/skhdrc" "$HOME/.skhdrc"
+curl -fsSL "$RAW/skhdrc" -o "$HOME/.skhdrc"
 
 echo "==> Starting skhd service..."
 skhd --start-service

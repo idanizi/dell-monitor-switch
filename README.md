@@ -23,6 +23,12 @@ Should work on any Apple Silicon Mac running macOS 12+ and any Dell monitor that
 ## Quick Install
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/idanizi/dell-monitor-switch/master/install.sh | bash
+```
+
+Or clone and run locally:
+
+```bash
 git clone https://github.com/idanizi/dell-monitor-switch.git
 cd dell-monitor-switch
 chmod +x install.sh
